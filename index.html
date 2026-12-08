@@ -1,24 +1,272 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="icon.PNG"><link rel="icon" type="image/png" href="icon.PNG"><meta name="apple-mobile-web-app-title" content="数秘おにぎり屋"><title>うめこの数秘おにぎり屋</title><style>*{box-sizing:border-box}body{margin:0;background:#f8efdb;color:#493126;font-family:system-ui,sans-serif}main{max-width:480px;margin:auto;padding:16px 18px 40px}header{text-align:center;background:#973c31;color:#fff6dc;padding:24px 10px;border-bottom:6px double #e8b87c}h1{font-size:27px;margin:8px 0}h2{font-size:23px}p{line-height:1.8}section{background:#fffaf0;border:1px solid #d8b98b;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 4px 0 #e8d6b8}label{display:block;font-weight:bold;margin-bottom:8px}input,button{font:inherit;width:100%;min-height:48px;border-radius:12px;padding:12px}input{border:1px solid #bfa17b;background:white;color:#493126}button{border:0;background:#973c31;color:white;font-weight:bold;margin-top:12px;cursor:pointer}button.alt{background:#493126}button.light{background:#eee0c7;color:#493126}.center{text-align:center}.rice{width:145px;height:145px;margin:8px auto;display:block}.tag{display:inline-block;background:#ead9b9;padding:5px 12px;border-radius:30px;font-weight:bold}small{display:block;line-height:1.7;color:#796553}.black{background:#2b2528;color:#fff3dc;border-color:#795a50}.black small{color:#ddd}#result h3{border-bottom:1px dashed #bd9d74;padding-bottom:5px;margin-bottom:5px}#result p{margin-top:5px;white-space:pre-line}footer{text-align:center;font-size:12px;color:#796553}button:disabled{opacity:.55} [hidden]{display:none!important}body{background:#f5e6c8}main{max-width:540px}img{max-width:100%;display:block;margin:auto;border-radius:14px}.hero{width:100%}.rice{width:220px;height:220px;object-fit:contain}.duo{display:flex;gap:8px;text-align:center}.duo>div{width:50%}.duo img{width:100%;aspect-ratio:1;object-fit:contain}h3{color:#a34a32}.black h3{color:#efbbef}button.alt{background:#54275e}button.light{background:#e6d5b4}header{padding:10px}#status{text-align:center;font-weight:bold}section{padding:14px}input{min-width:0}#result:not(.black){border:3px double #b38a43;background:#fffaf0}#result h3{background:#8d392e;color:#fff5dc;border:0;border-radius:7px;padding:8px 12px;font-size:15px}#result.black h3,#result h3:last-of-type{background:#54275e;color:#fff5dc}#result p{padding:0 7px} .duo{background:#f4e5c6;border:2px solid #c6a15a;border-radius:18px;padding:8px} </style><body><header>🍙 本日も炊きたて 🍙</header><main><img id="hero" class="hero" src="umeko.PNG" alt="うめこの数秘おにぎり屋"><section id="order"><h2>ご注文は？</h2><button onclick="mode(false)">🍙 本性おにぎり診断</button><button class="alt" onclick="mode(true)">🍱 相性弁当</button><form id="form"><p><label for="birthday">あなたの生年月日</label><input id="birthday" type="date" required min="1900-01-01"></p><p id="other" hidden><label for="birthday2">お相手の生年月日</label><input id="birthday2" type="date" min="1900-01-01"></p><button id="cook">本性を握ってもらう</button></form></section><section id="loading" hidden><img src="umeko2.PNG" alt="診断中"><p id="status" role="status"></p></section><section id="result" hidden><div id="content"></div><button id="toggle" class="alt">黒うめこを呼ぶ</button><button id="save" class="light">結果画像を作る 📸</button><button id="again" class="light">もう一個握る</button></section><section id="preview" hidden><p>画像を長押しして保存してな。</p><img id="pic" alt="結果画像"><button id="share" hidden>画像を共有・保存</button></section><footer>うめこ流・数秘エンタメ診断<br>性格や相性を断定するものではありません。<br>入力情報の送信・保存は行いません。</footer></main><script>const data={1:['塩むすび','己の味で勝負','#e5d6b9','自分で決めて前に進む開拓者。','人に任せる余白も持とう。','塩加減まで自分で決めたがる。米にも意見聞いたれ。','迷わず握る'],2:['ツナマヨ','相性とバランスの達人','#e6b985','相手の気持ちをくみ取る調整役。','自分の希望もちゃんと伝えよう。','隣のおにぎりの顔色見すぎ。自分の具、忘れてへん？','やさしく包む'],3:['オムライスおにぎり','おにぎり界の自由人','#efb52f','好奇心と表現力で場を明るくする。','楽しいだけで終わらず一つ仕上げよう。','おにぎり屋に来てオムライス作るな。ほんで楽しそうにすな。','ノリで握る'],4:['梅おにぎり','安定と信頼の職人','#bd4050','堅実に積み重ねる頼れる存在。','予定外の出来事も楽しんでみよう。','米粒の数まで揃えんでええ。','きっちり握る'],5:['キムチおにぎり','刺激を求める冒険家','#d94b29','変化を楽しみ、新しい世界へ飛び込む。','次へ行く前に今の具も味わおう。','昨日と同じ具やと暴れる。冷蔵庫の都合も考え。','自由に握る'],6:['鮭おにぎり','愛情たっぷり世話焼き担当','#ed906d','人を支え、居心地のいい場所を作る。','自分の分の愛情も残しておこう。','頼んでへんのに具を足すな。親切で米が破裂するわ。','愛情込めて握る'],7:['昆布おにぎり','分かる人には分かる深い味','#516746','一人で考え、物事の本質を探る。','考えを少し外に出してみよう。','米の産地から研究し始める。昼ごはん、まだか。','研究して握る'],8:['焼肉おにぎり','結果も満足感も欲しい実力派','#995837','目標に向かって力強く結果を作る。','数字だけでなく心の満足も大事に。','一個握っただけでチェーン展開考えとる。','豪快に握る'],9:['五目おにぎり','全部包み込む包容力','#a58b50','広い視野で違いを受け入れる。','何でも引き受けず境界線を引こう。','全員の残り具材引き受けて、自分が何味か分からん。','丸ごと包む'],11:['明太クリームチーズ','感性が独特な直感派','#ef8985','ひらめきや感性で独自の世界を表現する。','疲れたら刺激から離れて休もう。','米からのメッセージ受信中。炊飯器の音ちゃうか。','直感で握る'],22:['天むす','発想を形にする実力派','#d99b42','大きな構想を現実に落とし込む。','全部背負わず小さく始めよう。','おにぎり一個の話やのに工場の設計始めるな。','設計して握る'],33:['特大爆弾おにぎり','愛も具も規格外','#ad795e','枠を超えた発想と大きな愛情。','相手の希望と自分の限界も大切に。','無料で配りすぎて店潰す。原価計算せえ。','規格外に握る']};const pairs={"1-1": ["店長2人", "交代で店長せぇ"], "1-2": ["親分と補佐役", "2の意見も聞く"], "1-3": ["新商品開発", "始めたことを完成させる"], "1-4": ["社長と経理", "予算は相談"], "1-5": ["暴走特急", "最低限の約束を守る"], "1-6": ["おかんと反抗期", "世話と自立を尊重"], "1-7": ["単独行動", "干渉しすぎない"], "1-8": ["ダブル社長", "上下を作らず役割分担"], "1-9": ["親分と仏様", "我慢させすぎない"], "1-11": ["現実と直感", "感性も尊重"], "1-22": ["大企業創業", "小さな目標から"], "1-33": ["親分も困惑", "管理より楽しむ"], "2-2": ["お先にどうぞ", "譲り合いすぎず決める"], "2-3": ["笑顔満開", "2も希望を伝える"], "2-4": ["安心安全", "予定外も楽しむ"], "2-5": ["帰宅時間未定", "連絡くらい入れたれ"], "2-6": ["お世話係2名", "自分の分も残す"], "2-7": ["静かに見守る", "沈黙を不機嫌と決めつけない"], "2-8": ["社長の右腕", "上下関係にしない"], "2-9": ["優しさ渋滞", "本音を言う"], "2-11": ["感情アンテナ", "思い込みは事実確認"], "2-22": ["縁の下の力持ち", "自分の夢も持つ"], "2-33": ["愛情満腹", "無理をしすぎない"], "3-3": ["遠足前夜", "後片付け担当を決める"], "3-4": ["自由研究と宿題", "得意分野を尊重"], "3-5": ["毎日お祭り", "楽しさだけで決めない"], "3-6": ["甘やかされ", "何でもやってもらわない"], "3-7": ["別行動", "同じ趣味を強制しない"], "3-8": ["才能商品化", "数字だけで評価しない"], "3-9": ["笑いと癒やし", "9に甘えすぎない"], "3-11": ["ひらめき大渋滞", "一つずつ形に"], "3-22": ["夢のテーマパーク", "計画変更は相談"], "3-33": ["常識行方不明", "現実担当を決める"], "4-4": ["規格統一", "ルールを増やしすぎない"], "4-5": ["予定変更", "自由時間と約束を分ける"], "4-6": ["家庭の味", "頑張りすぎず休む"], "4-7": ["職人御用達", "違う考えも認める"], "4-8": ["優良企業", "仕事以外も楽しむ"], "4-9": ["ほっと一息", "曖昧さも許す"], "4-11": ["地上と宇宙", "直感も現実も否定しない"], "4-22": ["基礎工事完璧", "完成前に疲れ果てない"], "4-33": ["規格外納品", "計画どおりにこだわりすぎない"], "5-5": ["住所不定", "待ち合わせ場所は決める"], "5-6": ["おかんの心配", "束縛せず連絡する"], "5-7": ["冒険家と研究者", "一人時間も尊重"], "5-8": ["攻めまくり", "勢いだけで決めない"], "5-9": ["旅人と仏様", "本音を話す"], "5-11": ["刺激過多", "静かな時間も作る"], "5-22": ["世界進出", "方向転換は相談"], "5-33": ["宇宙旅行", "帰る場所を決める"], "6-6": ["おかん2人", "世話焼き合戦はほどほどに"], "6-7": ["世話焼き禁止", "そっとしておくのも優しさ"], "6-8": ["家庭と仕事", "役割を固定しない"], "6-9": ["癒やしの幕の内", "無理をしない"], "6-11": ["繊細さん保護", "心配より信頼"], "6-22": ["夢を育てる", "自分の生活も大切に"], "6-33": ["愛情特盛", "相手にも選択権を"], "7-7": ["無言で完食", "大事なことは言葉に"], "7-8": ["研究開発部", "成果を急かさない"], "7-9": ["哲学者", "考えすぎたら散歩"], "7-11": ["宇宙研究所", "現実確認も忘れずに"], "7-22": ["特許取得", "完璧まで待ちすぎない"], "7-33": ["理解不能につき保留", "全部理解せんでもええ"], "8-8": ["利益倍増", "ライバル扱いしすぎない"], "8-9": ["商人と仏様", "損得以外も認める"], "8-11": ["直感ビジネス", "感性を数字だけで判断しない"], "8-22": ["財閥設立", "休業日も設定"], "8-33": ["売上全部寄付", "お金の使い方は相談"], "9-9": ["悟りの境地", "自分の希望を言う"], "9-11": ["心の交信", "気持ちを決めつけない"], "9-22": ["社会貢献", "目の前の生活も大切に"], "9-33": ["世界平和", "まず自分たちが幸せに"], "11-11": ["電波受信中", "思い込みと事実を分ける"], "11-22": ["ひらめき実現", "思いつきを行動へ"], "11-33": ["地球外通信", "地球の常識も確認"], "22-22": ["国家プロジェクト", "小さな幸せも大切に"], "22-33": ["予算オーバー", "夢と予算をすり合わせる"], "33-33": ["業務用コンテナ", "お互いの自由と生活を守る"]};const extra={"1": ["決断力・行動力・開拓精神", "強そうに見えて褒められたい", "自分で決められる場所", "相談してるようで答えは決まってる", "勝手に店長に就任", "他人を全員付け合わせにすな"], "2": ["協調性・共感力・サポート力", "好き嫌いは意外とはっきり", "本音を話せる場所", "何でもええと言うて後からモヤモヤ", "他人の機嫌を24時間監視", "自分の味まで消すな"], "3": ["表現力・創造力・笑顔を作る力", "明るいけど繊細", "自由に発想できる場所", "完成前に次を始める", "厨房がお祭り会場", "アイデア100個、完成品2個。残りどないしたん"], "4": ["継続力・責任感・計画性", "安心するとおちゃめ", "役割が明確な場所", "自分のやり方を標準規格にする", "米粒の配置まで管理", "角度まで測らんでええ"], "5": ["適応力・情報収集力・会話力", "自由に見えてこだわり強め", "変化を楽しめる場所", "昨日と言うてることが違う", "連絡も予定も行方不明", "責任まで軽くすな"], "6": ["愛情・美的センス・育てる力", "自分も甘えたい", "感謝を交換できる場所", "あんたのためやでが口癖", "頼まれてへん弁当を作る", "愛情と過干渉は別商品や"], "7": ["分析力・専門性・洞察力", "理解者は欲しい", "集中できる場所", "納得するまで調べすぎる", "稲作の歴史から研究", "説明書300ページより一個握れ"], "8": ["実行力・管理能力・推進力", "認められないと傷つく", "努力が評価される場所", "休む人を見ると落ち着かん", "全国制覇を企む", "一個売れただけで加盟店募集すな"], "9": ["包容力・共感力・柔軟性", "譲れない世界がある", "多様性を尊重する場所", "自分の気持ちを後回し", "他人の悩みを全回収", "残りもん処理班ちゃうで"], "11": ["ひらめき・感受性・直感", "大胆さの裏に気遣い", "感性を表現できる場所", "一言から物語を作る", "米粒から宇宙の電波受信", "宇宙より先にLINE返したれ"], "22": ["構想力・実現力・組織力", "細かいことも気になる", "長期計画に取り組める場所", "小さな計画が大事業に", "おにぎり工場を建設", "都市開発計画まで立てんでええ"], "33": ["創造力・包容力・規格外の発想", "人の痛みを感じやすい", "個性を受け入れる場所", "自分の普通が規格外", "世界中に無料配布", "愛は無限でも仕入れ代はタダちゃう"]};
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="apple-touch-icon" href="icon.PNG">
+<link rel="icon" type="image/png" href="icon.PNG">
+<meta name="apple-mobile-web-app-title" content="数秘おにぎり屋">
+<title>うめこの数秘おにぎり屋</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --ink:#4e3124; --sub:#7e604f; --red:#923c32; --gold:#c79b4b; --purple:#5a2b63;
+}
+body{margin:0;background:linear-gradient(180deg,#f8edd6 0%,#f3e2bd 100%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;background-image:radial-gradient(circle at 20px 20px,#b47b5f 2px,transparent 2px), radial-gradient(circle at 60px 60px,#b47b5f 2px,transparent 2px);background-size:80px 80px;}
+main{max-width:540px;margin:auto;padding:16px 16px 44px;position:relative}
+header{text-align:center;padding:14px 10px 10px;color:#fff7e1;background:linear-gradient(180deg,#a14737,#7f3027);border-bottom:5px double #efc27d;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+header .mini{font-size:13px;letter-spacing:.12em;opacity:.9}
+header .title{font-size:28px;font-weight:800;margin:4px 0 2px}
+header .sub{font-size:13px;opacity:.9}
+.hero{width:100%;border-radius:22px;box-shadow:0 8px 18px rgba(0,0,0,.08);border:2px solid #e8d5a8;background:#fffaf2}
+section{background:rgba(255,250,240,.94);border:1px solid #dec08b;border-radius:22px;padding:16px;margin:16px 0;box-shadow:0 5px 0 #ead5ae, 0 10px 18px rgba(0,0,0,.05)}
+section.darkbox{background:rgba(48,32,57,.95);color:#fff0dc;border-color:#87648a;box-shadow:0 5px 0 #4b3650,0 10px 18px rgba(0,0,0,.12)}
+.panel-title{font-size:22px;font-weight:800;margin:2px 0 10px;color:var(--red);text-align:center}
+label{display:block;font-weight:700;margin-bottom:8px}
+input,button{font:inherit;width:100%;min-height:50px;border-radius:14px;padding:12px 14px}
+input{border:1px solid #c8ab86;background:#fff;color:var(--ink)}
+button{border:0;background:var(--red);color:white;font-weight:800;margin-top:12px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+button.alt{background:var(--purple)}
+button.light{background:#e8d7b5;color:var(--ink);box-shadow:none;border:1px solid #ceb386}
+button:disabled{opacity:.6}
+[hidden]{display:none !important}
+.center{text-align:center}
+.tag{display:inline-block;padding:6px 14px;border-radius:999px;background:#f0dfbb;font-weight:800;color:#6a452f;margin-bottom:10px}
+.rice{width:220px;height:220px;object-fit:contain;margin:0 auto 8px;display:block}
+.result-mode{font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-align:center;color:#9c6d4f;margin-bottom:8px;font-weight:700}
+.darkbox .result-mode{color:#d7b6e4}
+.result-name{font-size:36px;font-weight:900;text-align:center;color:var(--ink);margin:8px 0 12px;line-height:1.25}
+.darkbox .result-name{color:#fff2dd}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.duo-card{background:#f7ead0;border:2px solid #d5b170;border-radius:18px;padding:10px;text-align:center}
+.duo-card img{width:100%;aspect-ratio:1;object-fit:contain}
+.duo-card .num{font-weight:900;font-size:26px;margin-top:2px}
+.duo-card .name{font-weight:700;color:#7e604f;font-size:14px;line-height:1.4}
+.sec{margin:14px 0 12px}
+.sec h3{margin:0 0 7px;padding:8px 12px;border-radius:12px;background:var(--red);color:#fff5de;font-size:16px;line-height:1.3}
+.darkbox .sec h3{background:#693273;color:#fff4d9}
+.sec p{margin:0;padding:0 2px;line-height:1.9;font-size:16px;white-space:pre-line}
+.helper{line-height:1.8;color:var(--sub);font-size:13px}
+#loading img{width:100%;border-radius:18px}
+#status{text-align:center;font-weight:800;font-size:18px;padding-top:10px}
+#preview img{width:100%;border-radius:18px;border:1px solid #c8ab86}
+footer{text-align:center;color:#7a6251;font-size:12px;line-height:1.8;padding:0 4px 18px}
+.smallnote{font-size:13px;color:#7d6652;text-align:center;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+  <div class="mini">🍙 本日も炊きたて 🍙</div>
+  <div class="title">うめこの数秘おにぎり屋</div>
+  <div class="sub">中身なんなん？ ついでに相性も見たろか。</div>
+</header>
+<main>
+  <img id="hero" class="hero" src="umeko.PNG" alt="うめこの数秘おにぎり屋">
+  <section id="order">
+    <div class="panel-title">ご注文はどっち？</div>
+    <button onclick="mode(false)">🍙 本性おにぎり診断</button>
+    <button class="alt" onclick="mode(true)">🍱 相性弁当</button>
+    <form id="form">
+      <p><label for="birthday">あなたの生年月日</label><input id="birthday" type="date" required min="1900-01-01"></p>
+      <p id="other" hidden><label for="birthday2">お相手の生年月日</label><input id="birthday2" type="date" min="1900-01-01"></p>
+      <button id="cook">本性を握ってもらう</button>
+    </form>
+    <p class="smallnote">※ 診断はうめこ流のエンタメ仕様やで。入力情報は送信も保存もせえへん。</p>
+  </section>
+  <section id="loading" hidden>
+    <img src="umeko2.PNG" alt="診断中">
+    <p id="status" role="status"></p>
+  </section>
+  <section id="result" hidden>
+    <div id="content"></div>
+    <button id="toggle" class="alt">黒うめこの辛口診断へ</button>
+    <button id="save" class="light">結果画像を作る 📸</button>
+    <button id="again" class="light">もう一個握る</button>
+  </section>
+  <section id="preview" hidden>
+    <p class="helper center">画像を長押しして保存してな。共有ボタンが出たら、そのまま送ってもOKやで。</p>
+    <img id="pic" alt="結果画像">
+    <button id="share" hidden>画像を共有・保存</button>
+  </section>
+  <footer>うめこ流・数秘エンタメ診断<br>性格や相性を断定するものではありません。<br>入力情報の送信・保存は行いません。</footer>
+</main>
+<script>
+const data={1:['塩むすび','己の味で勝負','#e5d6b9','自分で決めて前に進む開拓者。','人に任せる余白も持とう。','塩加減まで自分で決めたがる。米にも意見聞いたれ。','迷わず握る'],2:['ツナマヨ','相性とバランスの達人','#e6b985','相手の気持ちをくみ取る調整役。','自分の希望もちゃんと伝えよう。','隣のおにぎりの顔色見すぎ。自分の具、忘れてへん？','やさしく包む'],3:['オムライスおにぎり','おにぎり界の自由人','#efb52f','好奇心と表現力で場を明るくする。','楽しいだけで終わらず一つ仕上げよう。','おにぎり屋に来てオムライス作るな。ほんで楽しそうにすな。','ノリで握る'],4:['梅おにぎり','安定と信頼の職人','#bd4050','堅実に積み重ねる頼れる存在。','予定外の出来事も楽しんでみよう。','米粒の数まで揃えんでええ。','きっちり握る'],5:['キムチおにぎり','刺激を求める冒険家','#d94b29','変化を楽しみ、新しい世界へ飛び込む。','次へ行く前に今の具も味わおう。','昨日と同じ具やと暴れる。冷蔵庫の都合も考え。','自由に握る'],6:['鮭おにぎり','愛情たっぷり世話焼き担当','#ed906d','人を支え、居心地のいい場所を作る。','自分の分の愛情も残しておこう。','頼んでへんのに具を足すな。親切で米が破裂するわ。','愛情込めて握る'],7:['昆布おにぎり','分かる人には分かる深い味','#516746','一人で考え、物事の本質を探る。','考えを少し外に出してみよう。','米の産地から研究し始める。昼ごはん、まだか。','研究して握る'],8:['焼肉おにぎり','結果も満足感も欲しい実力派','#995837','目標に向かって力強く結果を作る。','数字だけでなく心の満足も大事に。','一個握っただけでチェーン展開考えとる。','豪快に握る'],9:['五目おにぎり','全部包み込む包容力','#a58b50','広い視野で違いを受け入れる。','何でも引き受けず境界線を引こう。','全員の残り具材引き受けて、自分が何味か分からん。','丸ごと包む'],11:['明太クリームチーズ','感性が独特な直感派','#ef8985','ひらめきや感性で独自の世界を表現する。','疲れたら刺激から離れて休もう。','米からのメッセージ受信中。炊飯器の音ちゃうか。','直感で握る'],22:['天むす','発想を形にする実力派','#d99b42','大きな構想を現実に落とし込む。','全部背負わず小さく始めよう。','おにぎり一個の話やのに工場の設計始めるな。','設計して握る'],33:['特大爆弾おにぎり','愛も具も規格外','#ad795e','枠を超えた発想と大きな愛情。','相手の希望と自分の限界も大切に。','無料で配りすぎて店潰す。原価計算せえ。','規格外に握る']};
+const pairs={"1-1": ["店長2人", "交代で店長せぇ"], "1-2": ["親分と補佐役", "2の意見も聞く"], "1-3": ["新商品開発", "始めたことを完成させる"], "1-4": ["社長と経理", "予算は相談"], "1-5": ["暴走特急", "最低限の約束を守る"], "1-6": ["おかんと反抗期", "世話と自立を尊重"], "1-7": ["単独行動", "干渉しすぎない"], "1-8": ["ダブル社長", "上下を作らず役割分担"], "1-9": ["親分と仏様", "我慢させすぎない"], "1-11": ["現実と直感", "感性も尊重"], "1-22": ["大企業創業", "小さな目標から"], "1-33": ["親分も困惑", "管理より楽しむ"], "2-2": ["お先にどうぞ", "譲り合いすぎず決める"], "2-3": ["笑顔満開", "2も希望を伝える"], "2-4": ["安心安全", "予定外も楽しむ"], "2-5": ["帰宅時間未定", "連絡くらい入れたれ"], "2-6": ["お世話係2名", "自分の分も残す"], "2-7": ["静かに見守る", "沈黙を不機嫌と決めつけない"], "2-8": ["社長の右腕", "上下関係にしない"], "2-9": ["優しさ渋滞", "本音を言う"], "2-11": ["感情アンテナ", "思い込みは事実確認"], "2-22": ["縁の下の力持ち", "自分の夢も持つ"], "2-33": ["愛情満腹", "無理をしすぎない"], "3-3": ["遠足前夜", "後片付け担当を決める"], "3-4": ["自由研究と宿題", "得意分野を尊重"], "3-5": ["毎日お祭り", "楽しさだけで決めない"], "3-6": ["甘やかされ", "何でもやってもらわない"], "3-7": ["別行動", "同じ趣味を強制しない"], "3-8": ["才能商品化", "数字だけで評価しない"], "3-9": ["笑いと癒やし", "9に甘えすぎない"], "3-11": ["ひらめき大渋滞", "一つずつ形に"], "3-22": ["夢のテーマパーク", "計画変更は相談"], "3-33": ["常識行方不明", "現実担当を決める"], "4-4": ["規格統一", "ルールを増やしすぎない"], "4-5": ["予定変更", "自由時間と約束を分ける"], "4-6": ["家庭の味", "頑張りすぎず休む"], "4-7": ["職人御用達", "違う考えも認める"], "4-8": ["優良企業", "仕事以外も楽しむ"], "4-9": ["ほっと一息", "曖昧さも許す"], "4-11": ["地上と宇宙", "直感も現実も否定しない"], "4-22": ["基礎工事完璧", "完成前に疲れ果てない"], "4-33": ["規格外納品", "計画どおりにこだわりすぎない"], "5-5": ["住所不定", "待ち合わせ場所は決める"], "5-6": ["おかんの心配", "束縛せず連絡する"], "5-7": ["冒険家と研究者", "一人時間も尊重"], "5-8": ["攻めまくり", "勢いだけで決めない"], "5-9": ["旅人と仏様", "本音を話す"], "5-11": ["刺激過多", "静かな時間も作る"], "5-22": ["世界進出", "方向転換は相談"], "5-33": ["宇宙旅行", "帰る場所を決める"], "6-6": ["おかん2人", "世話焼き合戦はほどほどに"], "6-7": ["世話焼き禁止", "そっとしておくのも優しさ"], "6-8": ["家庭と仕事", "役割を固定しない"], "6-9": ["癒やしの幕の内", "無理をしない"], "6-11": ["繊細さん保護", "心配より信頼"], "6-22": ["夢を育てる", "自分の生活も大切に"], "6-33": ["愛情特盛", "相手にも選択権を"], "7-7": ["無言で完食", "大事なことは言葉に"], "7-8": ["研究開発部", "成果を急かさない"], "7-9": ["哲学者", "考えすぎたら散歩"], "7-11": ["宇宙研究所", "現実確認も忘れずに"], "7-22": ["特許取得", "完璧まで待ちすぎない"], "7-33": ["理解不能につき保留", "全部理解せんでもええ"], "8-8": ["利益倍増", "ライバル扱いしすぎない"], "8-9": ["商人と仏様", "損得以外も認める"], "8-11": ["直感ビジネス", "感性を数字だけで判断しない"], "8-22": ["財閥設立", "休業日も設定"], "8-33": ["売上全部寄付", "お金の使い方は相談"], "9-9": ["悟りの境地", "自分の希望を言う"], "9-11": ["心の交信", "気持ちを決めつけない"], "9-22": ["社会貢献", "目の前の生活も大切に"], "9-33": ["世界平和", "まず自分たちが幸せに"], "11-11": ["電波受信中", "思い込みと事実を分ける"], "11-22": ["ひらめき実現", "思いつきを行動へ"], "11-33": ["地球外通信", "地球の常識も確認"], "22-22": ["国家プロジェクト", "小さな幸せも大切に"], "22-33": ["予算オーバー", "夢と予算をすり合わせる"], "33-33": ["業務用コンテナ", "お互いの自由と生活を守る"]};
+const extra={"1": ["決断力・行動力・開拓精神", "強そうに見えて褒められたい", "自分で決められる場所", "相談してるようで答えは決まってる", "勝手に店長に就任", "他人を全員付け合わせにすな"], "2": ["協調性・共感力・サポート力", "好き嫌いは意外とはっきり", "本音を話せる場所", "何でもええと言うて後からモヤモヤ", "他人の機嫌を24時間監視", "自分の味まで消すな"], "3": ["表現力・創造力・笑顔を作る力", "明るいけど繊細", "自由に発想できる場所", "完成前に次を始める", "厨房がお祭り会場", "アイデア100個、完成品2個。残りどないしたん"], "4": ["継続力・責任感・計画性", "安心するとおちゃめ", "役割が明確な場所", "自分のやり方を標準規格にする", "米粒の配置まで管理", "角度まで測らんでええ"], "5": ["適応力・情報収集力・会話力", "自由に見えてこだわり強め", "変化を楽しめる場所", "昨日と言うてることが違う", "連絡も予定も行方不明", "責任まで軽くすな"], "6": ["愛情・美的センス・育てる力", "自分も甘えたい", "感謝を交換できる場所", "あんたのためやでが口癖", "頼まれてへん弁当を作る", "愛情と過干渉は別商品や"], "7": ["分析力・専門性・洞察力", "理解者は欲しい", "集中できる場所", "納得するまで調べすぎる", "稲作の歴史から研究", "説明書300ページより一個握れ"], "8": ["実行力・管理能力・推進力", "認められないと傷つく", "努力が評価される場所", "休む人を見ると落ち着かん", "全国制覇を企む", "一個売れただけで加盟店募集すな"], "9": ["包容力・共感力・柔軟性", "譲れない世界がある", "多様性を尊重する場所", "自分の気持ちを後回し", "他人の悩みを全回収", "残りもん処理班ちゃうで"], "11": ["ひらめき・感受性・直感", "大胆さの裏に気遣い", "感性を表現できる場所", "一言から物語を作る", "米粒から宇宙の電波受信", "宇宙より先にLINE返したれ"], "22": ["構想力・実現力・組織力", "細かいことも気になる", "長期計画に取り組める場所", "小さな計画が大事業に", "おにぎり工場を建設", "都市開発計画まで立てんでええ"], "33": ["創造力・包容力・規格外の発想", "人の痛みを感じやすい", "個性を受け入れる場所", "自分の普通が規格外", "世界中に無料配布", "愛は無限でも仕入れ代はタダちゃう"]};
 const detail={"1-1": ["先頭を走る塩むすびが二つ。決断の速さは抜群。", "目標が同じなら頼もしい相棒。", "どっちが先頭かで会議が終わらん。", "交代制の店長札を一枚。", "店長二人で従業員ゼロやん。"], "1-2": ["決める力と気配りが噛み合う。", "安心して意見を出せると力を発揮。", "1が即決、2が後からモヤモヤ。", "決定前に2の希望を一さじ。", "ツナマヨを塩むすびの下請けにすな。"], "1-3": ["突破力に遊び心が加わる。", "新しいことを始める時に盛り上がる。", "1は完成を急ぎ、3は次の案へ。", "完成品一個につき新案一個。", "試作品ばっかりで店開かへんぞ。"], "1-4": ["勢いを堅実さが支える。", "段取りを共有すれば頼もしい。", "1が発注、4が予算を見て絶句。", "予算会議を先に一回。", "炊飯器買う前にコンセント確認せぇ。"], "1-5": ["決断も方向転換も速い二人。", "自由に動ける時は活気満点。", "1の指示を5が勝手に変更。", "集合時間だけは固定。", "特急二本、行き先ちゃうやん。"], "1-6": ["自立心と支える力の組み合わせ。", "頼る時と任せる時を分けると快適。", "6の親切を1が指図と受け取る。", "手伝う前に確認を一回。", "塩むすびに勝手に鮭詰めんな。"], "1-7": ["行動派と探究派で視野が広がる。", "別々の作業にも集中できる。", "1は即決、7は根拠を調査中。", "考える時間と締切をセットに。", "返事待て。昆布まだ出汁出し中や。"], "1-8": ["先陣を切る力と成果を出す力。", "共通目標があると心強い。", "両方が指揮を執ろうとする。", "担当範囲を半分ずつ。", "社長室二つ作る前に米炊け。"], "1-9": ["突破力と広い視野が補い合う。", "違う考えも受け止められる。", "9の譲歩を1が同意と思い込む。", "反対意見も歓迎する一言。", "仏様かて毎回うなずくわけちゃう。"], "1-11": ["ひらめきに行動力が加わる。", "思いつきを試す場面で楽しい。", "1は結論、11は余韻を大事にする。", "直感と確認を一杯ずつ。", "宇宙から届いた案、即発注すな。"], "1-22": ["開拓力と長期構想が出会う。", "目標を共有すると前に進みやすい。", "1の即断と22の全体設計が衝突。", "最初の一歩を一緒に決める。", "一号店もないのに本社建てんな。"], "1-33": ["自立心と規格外の発想が刺激になる。", "自由な役割なら互いを楽しめる。", "1の指示を33が独自解釈。", "指示より目的を伝える。", "親分、特大むすびは型に入らんで。"], "2-2": ["気配り同士で穏やかな味。", "遠慮なく話せると安心感が増す。", "お先にどうぞの無限ループ。", "希望を一つずつ先に言う。", "譲り合ってる間に昼休み終わるわ。"], "2-3": ["優しさと笑いが混ざる。", "気軽なおしゃべりが楽しい。", "3の冗談に2が無理して笑う。", "笑顔より本音を一さじ。", "ツナマヨ、愛想笑いで味薄なるで。"], "2-4": ["気配りと安定感が心強い。", "約束が守られると落ち着く。", "4の決まりに2が黙って合わせる。", "予定に希望欄を一つ。", "安心安全でも意見は冷凍保存すな。"], "2-5": ["調整力と冒険心が新しい味を作る。", "自由と安心が両立すると快適。", "5が予定変更、2が心配で待機。", "変更連絡を一通。", "キムチ、せめて帰る時間言うたれ。"], "2-6": ["思いやりが重なる温かい関係。", "助け合いが自然にできる。", "互いに遠慮して疲れを隠す。", "自分用のご飯も一膳。", "お互いの弁当作って自分は空腹かい。"], "2-7": ["気遣いと静かな集中力が補い合う。", "無理に話さなくても過ごせる。", "7の沈黙を2が怒りと誤解。", "今考え中、と一言。", "昆布の無言は苦情受付ちゃうで。"], "2-8": ["調整役と推進役で物事が進む。", "対等な協力なら力を出しやすい。", "8の勢いに2が意見を引っ込める。", "決定権を二人分。", "右腕にも休憩時間と発言権あるで。"], "2-9": ["共感と包容力が重なる。", "穏やかに相談できる関係。", "二人とも本音を飲み込む。", "遠慮を抜いて希望を足す。", "優しさで味付けしても本音は消すな。"], "2-11": ["気持ちの変化に敏感な二人。", "感性を共有できると心地よい。", "互いの表情を読みすぎる。", "推測より質問を一回。", "アンテナ二本で勝手にドラマ作んな。"], "2-22": ["細やかな支えと大きな構想。", "協力の手応えを感じやすい。", "22の計画に2の希望が埋もれる。", "各自の夢を一つずつ。", "縁の下にも窓つけたれ。"], "2-33": ["気遣いと大きな愛情が交わる。", "温かいが休む時間も大事。", "相手を喜ばせようと無理を重ねる。", "断る勇気を二さじ。", "満腹や言うてんのに追加注文すな。"], "3-3": ["発想と笑いが倍になる。", "遊びや企画で盛り上がる。", "二人とも次の楽しみに移る。", "片付け当番を先に決める。", "遠足の準備だけで一年終わるぞ。"], "3-4": ["自由な発想を計画が支える。", "得意分野が違うから補える。", "3の思いつきで4の予定表が真っ赤。", "変更枠を一つ用意。", "宿題の途中で文化祭始めんな。"], "3-5": ["好奇心と自由が弾ける。", "新しい体験を一緒に楽しめる。", "ノリだけで予定が膨らむ。", "予算と帰宅時間を少々。", "毎日祭りやったら屋台も休めんわ。"], "3-6": ["笑いと愛情が広がる。", "楽しい時間を温かく支え合える。", "3が甘えすぎ、6が抱えすぎる。", "ありがとうと自分の当番。", "オムライス、自分の皿くらい洗え。"], "3-7": ["片方は人生を楽しみたい。片方は人生の意味を研究したい。違うからこそ新しい味が出る。", "一緒におっても別々のことを楽しめる関係。無理に同じ趣味を持たんでええ。", "3「なあなあ、聞いてる？」7「今、考え中。」3「何を？」7「……静かにして。」", "自由時間を大さじ3杯。適度な距離感を大さじ7杯。余計な干渉は入れんこと。", "同じ弁当箱で同じ方向向かんでもええ。オムライスに昆布の研究させんな。"], "3-8": ["発想力と実現力で形が生まれる。", "企画を一緒に育てると楽しい。", "3は楽しさ、8は売上を優先。", "遊び枠と仕事枠を分ける。", "落書き一枚で商品化会議すな。"], "3-9": ["笑いを包容力が受け止める。", "自然体で過ごしやすい。", "3の勢いに9が我慢を重ねる。", "感謝三杯、本音一杯。", "9よ、ええやん言う前に予定表見て。"], "3-11": ["表現と直感が響き合う。", "新しいアイデアが次々生まれる。", "話が飛びすぎて結論が迷子。", "ひらめき一個を完成させる。", "宇宙会議の議事録、誰が書くん。"], "3-22": ["遊び心と大きな実現力が出会う。", "夢を具体化する時に楽しい。", "3の追加案で22の設計が崩れる。", "変更は設計会議で一回。", "滑り台追加するたび工期延ばすな。"], "3-33": ["自由な発想と規格外の愛が広がる。", "常識に縛られない楽しさ。", "二人とも盛りすぎて予定が破裂。", "現実確認と休憩を一杯。", "弁当箱買いに行って遊園地建てんな。"], "4-4": ["丁寧さと継続力で安定する。", "予測できる日常が心地よい。", "ルールの細部で譲れない。", "例外の日を月一回。", "米粒の並び順まで規約にすな。"], "4-5": ["安定と変化が補い合う。", "予定と自由を分ければ楽しめる。", "4の計画を5が急に変える。", "固定予定と自由枠を半々。", "梅の予定表にキムチこぼすな。"], "4-6": ["堅実さと愛情が安心を作る。", "日常を整える時に力を合わせやすい。", "責任感で二人とも休めない。", "家事も休みも当番制。", "弁当完璧でも作った人が倒れたらあかん。"], "4-7": ["丁寧さと専門性が深い味を作る。", "集中して取り組む時間が快適。", "手順と根拠の議論が長引く。", "試作一個で検証する。", "品質会議より先に昼飯食べよ。"], "4-8": ["計画力と成果への推進力。", "目標が明確なら頼もしい。", "8の速度に4の確認が追いつかない。", "確認日と締切を共有。", "利益出ても休みゼロは赤字やで。"], "4-9": ["堅実さと柔軟さが補い合う。", "落ち着いた時間を作りやすい。", "4が明確さを求め、9が曖昧に流す。", "決めることだけ言葉に。", "梅は白黒つけたい。五目は混ぜたいんや。"], "4-11": ["現実感覚とひらめきが出会う。", "発想を形にする時に力を合わせる。", "直感を根拠不足と切り捨てる。", "試して確かめる余白。", "宇宙の案も一回試食したれ。"], "4-22": ["基礎を固める力と大きな構想。", "長期の計画を進めやすい。", "完成度を求めて疲れ切る。", "中間完成と休憩日。", "基礎工事だけで定年迎えるで。"], "4-33": ["堅実さと規格外の発想が刺激になる。", "役割を分けると新しい可能性。", "33の追加具材が4の規格を超える。", "絶対守る条件を三つだけ。", "特大むすびを定規で測るんやめぇ。"], "5-5": ["自由と冒険心で刺激が倍増。", "別々の経験も持ち帰れる。", "予定変更が重なり会えない。", "集合場所と連絡を固定。", "二人とも旅先から集合場所聞くな。"], "5-6": ["自由な行動と温かい支え。", "帰れる場所があると安心。", "心配と束縛の境目で揉める。", "連絡一通、自由時間たっぷり。", "キムチにGPS付ける前に話し合え。"], "5-7": ["体験と探究で世界が広がる。", "別々に楽しんで情報交換できる。", "5の誘いが7の集中を中断。", "誘う前に都合を確認。", "昆布は現地集合でええねん。"], "5-8": ["機会を見つける力と実行力。", "変化のある目標で活気が出る。", "勢いで大きな約束をする。", "決断前に一晩寝かせる。", "新店舗の契約、試食してからや。"], "5-9": ["自由と寛容さが交わる。", "違う経験も受け入れやすい。", "5の変更を9が黙って受け止める。", "希望を遠慮なく交換。", "仏様を旅行代理店にすな。"], "5-11": ["好奇心と感性で発見が多い。", "新しい体験を共有すると楽しい。", "刺激が重なって疲れやすい。", "静かな時間を一日一杯。", "アンテナも唐辛子も盛りすぎ注意。"], "5-22": ["冒険心と構想力で道が広がる。", "新しい計画を試す時に強い。", "5が途中で進路変更。", "変更理由を共有してから出発。", "設計図持ったまま海外飛ぶな。"], "5-33": ["自由と規格外の発想で楽しい。", "型にはまらない関係が快適。", "予定も荷物も増え続ける。", "帰る場所と予算を決める。", "遠足やのに地球一周の荷造りすな。"], "6-6": ["愛情と世話焼きが重なる。", "温かい日常を作りやすい。", "親切の押し合いになる。", "手伝いは頼まれてから。", "おかん二人で誰が子供役やねん。"], "6-7": ["支える力と独立した探究心。", "静かな時間も尊重できると快適。", "6の声かけを7が干渉と感じる。", "そっと見守る時間を多めに。", "昆布は煮込みすぎたらあかん。"], "6-8": ["育てる力と実行力が補い合う。", "互いの努力を認めると安定。", "役割を当然と思ってしまう。", "感謝と役割交代を一杯。", "鮭にも社長椅子座らせたれ。"], "6-9": ["愛情と包容力が温かい。", "相談しやすい空気を作れる。", "互いの疲れを隠してしまう。", "助けての一言を遠慮なく。", "癒やし担当も休業日いるんやで。"], "6-11": ["気配りと繊細な感性が響く。", "安心できる雰囲気が育ちやすい。", "心配が先回りしすぎる。", "本人に希望を聞く。", "受信機に毛布十枚かけんな。"], "6-22": ["人を育てる力と夢を形にする力。", "長い目で協力しやすい。", "大きな目標のため生活を後回し。", "日常の楽しみを予定に入れる。", "未来の城より今日の晩飯や。"], "6-33": ["愛情がたっぷり重なる。", "人を喜ばせる時間が楽しい。", "親切の量が相手の希望を超える。", "選択権と腹八分目。", "愛情特盛、頼んだん並やで。"], "7-7": ["深く考える者同士で落ち着く。", "沈黙も心地よい時間になる。", "二人とも説明を省略する。", "大事なことは声に出す。", "無言で通じるんは箸の位置くらいや。"], "7-8": ["専門性と推進力で形が生まれる。", "得意分野を任せ合える。", "8が結果を急ぎ7が検証を続ける。", "検証期間と目標を共有。", "昆布の出汁、秒で出せ言うな。"], "7-9": ["探究心と広い視野で話が深まる。", "静かな対話が楽しい。", "考えすぎて行動が遅れる。", "散歩しながら結論一つ。", "人生の意味より先に弁当食べよ。"], "7-11": ["分析とひらめきで視野が広がる。", "興味あるテーマで盛り上がる。", "根拠と直感の優先順位が違う。", "仮説を一緒に試す。", "宇宙の電波、昆布で測定すな。"], "7-22": ["専門知識と構想力が噛み合う。", "技術を形にする時に心強い。", "完成度を求めすぎる。", "試作品の公開日を決める。", "特許出す前に一個食べさせて。"], "7-33": ["分析と規格外の発想で刺激になる。", "互いの世界を尊重すると楽。", "7が33を理解しようとして迷宮入り。", "分からんまま楽しむ余白。", "特大むすびを解剖せんでええ。"], "8-8": ["実行力と目標意識が倍になる。", "共通の成果を目指すと頼もしい。", "比較と競争が日常に入り込む。", "競わない休日を一日。", "夫婦でも友達でも決算会議すな。"], "8-9": ["成果への力と広い理想が交わる。", "現実と理念を補い合える。", "損得の基準が合わない。", "数字以外の価値を一つ共有。", "仏様に売上ノルマ課すな。"], "8-11": ["ひらめきを形にする力がある。", "新しい企画で強みが出る。", "感性を数字だけで評価する。", "試行期間を設ける。", "直感にいきなり領収書求めんな。"], "8-22": ["実行力と大きな設計力が出会う。", "長期の目標で協力しやすい。", "規模を拡大し続けて休めない。", "上限と休業日を決める。", "財閥作る前に有給取れ。"], "8-33": ["成果と無償の愛で視野が広がる。", "目的を共有すれば力が出る。", "利益を残すか配るかで揉める。", "予算と寄付枠を別々に。", "売上全部配ったら明日の米ないで。"], "9-9": ["包容力が重なる穏やかな味。", "違いを受け止めやすい。", "遠慮して決める人がいない。", "希望を先に一つずつ。", "悟り開いても昼飯は決めなあかん。"], "9-11": ["広い共感と繊細な感性が響く。", "気持ちを話せると安心。", "相手の心を想像で補いすぎる。", "推測より直接質問。", "テレパシーより口使いなあ。"], "9-22": ["理想と実現力が力を合わせる。", "意味ある目標に向かいやすい。", "社会のために自分を後回し。", "身近な生活の予算と休み。", "世界変える前に洗濯物取り込め。"], "9-33": ["包容力と大きな愛が重なる。", "違いを楽しめる温かな関係。", "他人のために無理しすぎる。", "自分たちの幸せを先に一膳。", "世界平和の前に二人とも飯食え。"], "11-11": ["感性とひらめきが共鳴する。", "独特の話題も共有しやすい。", "互いの思い込みを増幅する。", "事実確認を二回。", "電波二本でも正解とは限らんで。"], "11-22": ["直感と構想力が夢を形にする。", "発想と実務を分けると進む。", "案が増えて計画が止まる。", "優先順位を一つ決める。", "宇宙の指令、全部工事すな。"], "11-33": ["独特の感性と自由な愛が広がる。", "常識外の発想を楽しめる。", "現実の予定が抜け落ちる。", "カレンダーと財布を確認。", "地球に住んでるん忘れんな。"], "22-22": ["大きな構想を共有できる。", "長期計画が頼もしい。", "理想の規模が膨らみ続ける。", "小さな完成と休息を祝う。", "弁当屋の話が国家事業になっとる。"], "22-33": ["実現力と規格外の発想が出会う。", "夢を形にする楽しさがある。", "33の追加案で22の予算が膨張。", "夢と予算のすり合わせ。", "エビ天の上に城建てる予算ないで。"], "33-33": ["愛も発想も規格外の二人。", "互いの個性を楽しめる。", "盛りすぎて自分の時間もなくなる。", "生活費と休息を先に確保。", "弁当箱ちゃう。業務用コンテナ持ってこい。"]};
-const $=id=>document.getElementById(id);let pair=false,dark=false,current=null,blob=null,busy=false;const sum=n=>[...String(n)].reduce((a,b)=>a+Number(b),0);function reduce(n){while(n>9&&![11,22,33].includes(n))n=sum(n);return n}function calc(v){return {lp:reduce(sum(v.replace(/-/g,''))),bd:reduce(Number(v.slice(-2)))}}const now=new Date(),max=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');for(const id of ['birthday','birthday2'])$(id).max=max;
-function mode(v){if(busy)return;pair=v;$('other').hidden=!v;$('birthday2').required=v;$('hero').src=v?'U3.PNG':'umeko.PNG';$('cook').textContent=v?'相性弁当を注文する':'本性を握ってもらう';$('result').hidden=$('preview').hidden=true;current=null}
-function lines(){let a=data[current.a.lp],e=extra[current.a.lp];if(pair){let b=data[current.b.lp],p=pairs[[current.a.lp,current.b.lp].sort((a,b)=>a-b).join('-')];return ['基本の相性','弁当箱の居心地','具材の衝突','相性を良くする調味料','黒うめこのひとこと'].map((h,i)=>[h,detail[[current.a.lp,current.b.lp].sort((a,b)=>a-b).join('-')][i]])}return dark?[['隠しきれん本性',a[5]],['めんどくさいクセ',e[3]],['暴走した時の姿',e[4]],['改善策',a[4]],['黒うめこのひとこと',e[5]]]:[['基本の味',a[3]],['自慢の具材',e[0]],['隠れた具材',e[1]],['握り方のクセ｜BD '+current.a.bd,data[current.a.bd][6]],['おいしくなる環境',e[2]],['取扱注意',a[4]],['うめこのひとこと',a[1]+'。自分の味を大事にしよな。']]}
-function title(){return pair?pairs[[current.a.lp,current.b.lp].sort((a,b)=>a-b).join('-')][0].replace(/弁当$/,'')+'弁当':data[current.a.lp][0]}
-function render(){let a=current.a,b=current.b;$('result').hidden=false;$('result').classList.toggle('black',dark);$('toggle').hidden=pair;$('toggle').textContent=dark?'通常診断に戻す':'黒うめこの辛口診断へ';let s=dark?'<img src="U2.PNG" alt="辛口診断">':'';s+=pair?`<div class="duo">${[a,b].map((n,i)=>`<div><img src="${n.lp}.PNG" alt="数秘${n.lp}"><b>${i?'お相手':'あなた'}：${n.lp}</b><p>${data[n.lp][0]}</p></div>`).join('')}</div>`:`<div class="center"><span class="tag">LP ${a.lp} × BD ${a.bd}</span><img class="rice" src="${a.lp}.PNG" alt="数秘${a.lp}"></div>`;s+='<h2 class="center">'+title()+'</h2>'+lines().map(([h,t])=>`<h3>${h}</h3><p>${t}</p>`).join('');$('content').innerHTML=s;$('preview').hidden=true;blob=null}
-$('form').onsubmit=async e=>{e.preventDefault();if(busy||!$('form').checkValidity())return;busy=true;$('cook').disabled=true;current={a:calc($('birthday').value),b:pair?calc($('birthday2').value):null};dark=false;$('result').hidden=$('preview').hidden=true;$('loading').hidden=false;$('loading').scrollIntoView({behavior:'smooth'});for(const t of ['米、炊いてまっせ…','本性、詰めてまっせ…','へい、お待ち！']){$('status').textContent=t;await new Promise(r=>setTimeout(r,550))}$('loading').hidden=true;render();busy=false;$('cook').disabled=false;$('result').scrollIntoView({behavior:'smooth'})};$('toggle').onclick=()=>{dark=!dark;render();$('result').scrollIntoView({behavior:'smooth'})};$('again').onclick=()=>{mode(false);$('form').reset();window.scrollTo({top:0,behavior:'smooth'})};
-function load(src){return new Promise(r=>{let i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}function wrap(ctx,t,w){let rows=[],s='';for(const ch of t){if(ctx.measureText(s+ch).width>w){rows.push(s);s=''}s+=ch}if(s)rows.push(s);return rows}
-$('save').onclick=async()=>{if(!current)return;let c=document.createElement('canvas');c.width=1080;c.height=1920;let x=c.getContext('2d');const isDark=dark, isPair=pair, nums=pair?[current.a.lp,current.b.lp]:[current.a.lp], ls=lines(), resultTitle=title(), bd=current.a.bd;
-const ink=isDark?'#fff0dd':'#503023', accent=isDark?'#68356f':'#923c32';
-x.fillStyle=isDark?'#302039':'#fff5df';x.fillRect(0,0,1080,1920);
-x.strokeStyle='#c29a50';x.lineWidth=9;x.strokeRect(23,23,1034,1874);x.lineWidth=2;x.strokeRect(38,38,1004,1844);
-function center(t,y,s,c=ink,cx=540,w=940){x.fillStyle=c;x.font=`bold ${s}px sans-serif`;x.textAlign='center';x.fillText(t,cx,y,w)}
-x.fillStyle=accent;x.fillRect(49,49,982,142);center('うめこの数秘おにぎり屋',108,49,'#fff1d5');center(isPair?'相性弁当':isDark?'辛口診断':'本性おにぎり診断',166,39,'#fff1d5');
-let imgs=await Promise.all(nums.map(n=>load(n+'.PNG')));
-for(let i=0;i<imgs.length;i++){let im=imgs[i],cx=isPair?300+i*480:540;if(im){let k=Math.min(330/im.width,330/im.height);x.drawImage(im,cx-im.width*k/2,205+(330-im.height*k)/2,im.width*k,im.height*k)}center(isPair?'数秘 '+nums[i]:'LP '+nums[i]+' × BD '+bd,565,32,ink,cx,450);if(isPair)center(data[nums[i]][0],610,31,ink,cx,450)}
-x.fillStyle=accent;x.fillRect(65,637,950,86);center(resultTitle,697,52,'#fff1d5');
-let size=38,layout,total;do{x.font=`${size}px sans-serif`;layout=ls.map(([h,t])=>[h,wrap(x,t,908)]);total=layout.reduce((s,[h,r])=>s+size*1.32*r.length+size+45,0);if(total<=1080)break;size-=1}while(size>21);
-let gap=Math.min(40,Math.max(0,(1080-total)/ls.length));let y=750;
-for(let [h,r] of layout){let last=h.includes('黒うめこ');x.fillStyle=last?'#54275e':accent;x.fillRect(66,y,948,size+13);x.fillStyle='#fff5df';x.font=`bold ${size}px sans-serif`;x.textAlign='left';x.fillText(h,83,y+size);y+=size+25;x.fillStyle=ink;x.font=`${size}px sans-serif`;for(let line of r){x.fillText(line,85,y+size);y+=size*1.32}y+=20+gap;}
-center('うめこ流・数秘エンタメ診断',1854,29); 
-$('pic').src=c.toDataURL('image/png');$('preview').hidden=false;c.toBlob(b=>{blob=b;try{$('share').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([b],'onigiri.PNG',{type:'image/png'})]}))}catch(e){$('share').hidden=true}},'image/png');$('preview').scrollIntoView({behavior:'smooth'})};$('share').onclick=async()=>{if(blob)try{await navigator.share({files:[new File([blob],'onigiri.PNG',{type:'image/png'})]})}catch(e){}};
-</script></body></html>
+const $=id=>document.getElementById(id);
+let pair=false,dark=false,current=null,blob=null,busy=false;
+const sum=n=>[...String(n)].reduce((a,b)=>a+Number(b),0);
+function reduce(n){ while(n>9 && ![11,22,33].includes(n)) n=sum(n); return n; }
+function calc(v){ return {lp:reduce(sum(v.replace(/-/g,''))),bd:reduce(Number(v.slice(-2)))} }
+const now=new Date(),max=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+for(const id of ['birthday','birthday2']) $(id).max=max;
+function mode(v){
+  if(busy) return;
+  pair=v;
+  $('other').hidden=!v;
+  $('birthday2').required=v;
+  $('hero').src=v?'U3.PNG':'umeko.PNG';
+  $('cook').textContent=v?'相性弁当を注文する':'本性を握ってもらう';
+  $('result').hidden=true; $('preview').hidden=true;
+  current=null; dark=false;
+}
+function endPunc(t){ return /[。！？]$/.test(t)?t:t+'。'; }
+function pairKey(){ return [current.a.lp,current.b.lp].sort((a,b)=>a-b).join('-'); }
+function duoConflictLine(a,b){
+  const m={
+    '3-7':'3「なあなあ、聞いてる？」\n7「今、考え中。」\n3「何を？」\n7「……静かにして。」',
+    '1-1':'1「それ、うちが決める。」\n1「いや、先に言うたんはこっちや。」',
+    '5-6':'5「ちょっと出かけてくる。」\n6「どこへ!? 何時に帰るん!?」',
+    '8-33':'8「利益は残すで。」\n33「ええやん、配ってまえ。」',
+    '2-9':'2「これでええかな…」\n9「大丈夫やで…って、ほんまはどうしたい？」',
+    '4-33':'4「段取り守って。」\n33「今ひらめいたから追加しといた。」'
+  };
+  return m[[a,b].sort((x,y)=>x-y).join('-')] || '味は違うけど、違うからこそネタになる。';
+}
+function pairLines(){
+  const key=pairKey();
+  const a=current.a.lp,b=current.b.lp;
+  const da=data[a], db=data[b], d=detail[key], title=pairs[key][0]+'弁当';
+  return {
+    title,
+    items:[
+      ['基本の相性', endPunc(d[0])+' 数秘'+a+'の'+da[0]+'と、数秘'+b+'の'+db[0]+'。味はちゃうけど、その差がええ刺激になる。'],
+      ['弁当箱の居心地', endPunc(d[1])+' 無理に同じテンポで動かんでも、お互いの得意を活かせたら居心地はぐっと良なる。'],
+      ['具材の衝突', endPunc(d[2])+' ありがちな空気はこんな感じ。\n'+duoConflictLine(a,b)],
+      ['相性を良くする調味料', endPunc(d[3])+' ちょい説明、ちょい感謝、ちょい距離感。このへん足したら、だいぶ食べやすい。'],
+      ['黒うめこのひとこと', endPunc(d[4])]
+    ]
+  };
+}
+function normalLines(){
+  const lp=current.a.lp, bd=current.a.bd, a=data[lp], e=extra[String(lp)] || extra[lp];
+  return {
+    title:a[0],
+    items:[
+      ['基本の味', endPunc(a[3])+' あんたの土台になる味はここ。'],
+      ['自慢の具材', endPunc(e[0])+' ここが強みで、ちゃんと武器になる。'],
+      ['隠れた具材', endPunc(e[1])+' 見た目の印象だけで判断したら見落とす部分や。'],
+      ['握り方のクセ｜BD '+bd, endPunc(data[bd][6])+' 生まれつき、そう握りがちなタイプ。'],
+      ['おいしくなる環境', endPunc(e[2])+' 場所と人が合うたら、旨みが一気に出る。'],
+      ['取扱注意', endPunc(a[4])],
+      ['うめこのひとこと', endPunc(a[1])+' 無理に別の具にならんでも、あんたの味で勝負したらええ。']
+    ]
+  };
+}
+function darkLong(lp){
+  const map={
+    1:['なんやかんや自分が一番正しいと思っとる。前に出る力はあるけど、塩加減まで全部自分で決めたくなるタイプや。','相談してるようで、だいたい最初から答えは決まっとる。周りは会議した気になってるだけのこともある。','誰にも任命されてへんのに店長席に座っとる。しかも仕切り出すのが早い。','人のやり方を一回そのまま見てみ。主役になるんはええけど、脇役の味も認めたれ。','主役顔なんは知ってる。でも全員を付け合わせ扱いしたら、店つぶれるで。'],
+    2:['嫌われたくない気持ちが先に立つ。平和主義やけど、そのぶん本音を飲み込みがちや。','「何でもええよ」言うて、あとから一人でモヤる。優しさの皮かぶった遠慮が発動しとる。','周りの機嫌を24時間監視。もはやおにぎりより空気を握っとる。','小さくてもええから「私はこうしたい」を口に出し。自分の味、消したらあかん。','人の顔色ばっかり見てたら、ツナマヨの賞味期限より先にあんたが傷むで。'],
+    3:['楽しいことには即反応。めんどくさいことには即圏外。おにぎり屋に来てオムライス作る、その自由さがもう本性や。','思いついた瞬間に次へ飛ぶ。昨日までの大本命が、今日には前座になってることも珍しくない。','厨房がお祭り会場。新商品、企画、飾りつけ、全部始まるのに、最後まで仕上がるんは少数精鋭。','新しい米を炊く前に、今ある米を使い切れ。完成させることも、立派な才能やで。','アイデア100個、完成品2個。残り98個、冷凍庫の奥で眠ってへんか？'],
+    4:['ちゃんとしてるようで、ちゃんとさせたい気持ちも強い。安定は強みやけど、融通が利かんと梅干しみたいに酸っぱなる。','自分のやり方を標準規格にしがち。悪気はないけど、周りはちょっと息詰まる時がある。','米粒の配置まで管理し始める。そこまで行ったら職人通り越して監督や。','予定どおりいかん時間も、あえて予定に入れとき。崩れても致命傷ちゃうと知るのが大事。','おにぎりの角度まで測らんでええねん。食べたら一緒や。'],
+    5:['自由という名の気分次第。面白そうなら飛びつくけど、飽きたら風みたいに消える。','昨日と言うてることが違う。本人は更新されたつもりでも、周りは翻訳が追いつかん。','連絡も予定も行方不明。刺激のほうへ全力で走って、約束は後ろから追いかけてくる。','自由を楽しみたいなら、最低限の約束は守ること。飛び回るほど、帰る場所の信用が要る。','フットワーク軽いんはええ。でも責任まで軽量化したら、ただの逃走やで。'],
+    6:['頼られると断りにくい。愛情深いんやけど、世話を焼くことで自分の価値を確認しがちなとこもある。','「あんたのためやで」が口癖。優しさのつもりでも、相手からしたらおかわり自由の圧になる時がある。','頼まれてへん弁当まで作って、感想も期待しとる。愛情フルコースが勝手に提供される。','相手が頼んでから世話を焼く。自分の分の愛情と体力も、ちゃんと残しとき。','愛情と過干渉は別商品やで。勝手にセット販売すな。'],
+    7:['静かそうに見えて、頭ん中ではだいぶ忙しい。人間観察も分析も、こっそり進んどる。','納得できるまで調べすぎる。理解したい気持ちは本物やけど、その間にお昼どき過ぎてる。','おにぎり一個作るために稲作の歴史から研究し始める。もはや昼ごはんが論文。','答えが全部そろう前に、一回握ってみ。試してから分かることも山ほどある。','説明書300ページ作る前に、おにぎり一個完成させぇ。'],
+    8:['結果と実績で世界を見がち。頼もしいけど、損得のものさしが強く出る時がある。','休んでる人を見ると、自分まで落ち着かん。常に前進モードで、気持ちにも営業目標かけがち。','一個握っただけでチェーン展開を考える。成功の匂いに鼻が利きすぎる。','利益にならん時間も必要や。休む、楽しむ、ゆるむ。このへんも長期運営には必須。','おにぎり一個売れただけで、フランチャイズ募集すな。'],
+    9:['優しい顔して、いろんなもん抱え込みやすい。受け止める力はあるけど、全部背負う必要はない。','自分の気持ちを後回しにして、話を丸く収めがち。ええ人やけど、たまに便利屋化する。','他人の悩みを全回収して、自分がパンク。五目おにぎりなのに残りもん係になっとる。','受け入れることと、背負うことは別。苦手な具は苦手って言うてええ。','あんた五目おにぎりであって、残りもん処理班ちゃうで。'],
+    11:['感性が強すぎて、空気も行間も拾いまくる。直感型やけど、考えすぎまで直感扱いしやすい。','相手の一言から勝手に物語を作る。たまに脚本家レベルで展開が増える。','米粒から宇宙のメッセージを受信。受信感度は高いけど、現実確認が追いつかん日もある。','ひらめきと事実確認はセットで使う。アンテナはそのままで、足元だけ見失わんように。','宇宙と交信する前に、目の前のLINE返したれ。'],
+    22:['夢がでかい。しかも本気で形にしようとする。強いけど、その理想を周りにも求めがちや。','ちょっとした話が壮大な事業計画になりやすい。本人は真面目、周りは若干ついていけてへん。','家庭用炊飯器では足らんと言うて、おにぎり工場の設計に入る。スケールが毎回デカい。','壮大な設計図より、今日できる一歩を優先。全部自分で背負わんことも成功のコツや。','天むす一個作るのに、都市開発計画まで立てんでええ。'],
+    33:['愛情も発想も規格外。本人は普通のつもりでも、周りから見たら特盛どころか山盛りや。','加減が分からん。ええことでも盛りすぎたら、受け取る側はお腹いっぱいになる。','世界中の人に無料でおにぎりを配ろうとする。理想はでかいけど、仕入れは現実や。','人類を救う前に、自分の生活費と体力を確保。海苔も米も、タダちゃう。','愛は無限でも、米も海苔も仕入れ代はちゃんと要るんやで。']
+  };
+  return map[lp];
+}
+function darkLines(){
+  const lp=current.a.lp, a=data[lp], lines=darkLong(lp);
+  return { title:a[0], items:[['隠しきれん本性',lines[0]],['めんどくさいクセ',lines[1]],['暴走した時の姿',lines[2]],['改善策',lines[3]],['黒うめこのひとこと',lines[4]]] };
+}
+function getPayload(){ return pair?pairLines():(dark?darkLines():normalLines()); }
+function render(){
+  const payload=getPayload();
+  const sec=$('result');
+  sec.hidden=false;
+  sec.className = dark ? 'darkbox' : '';
+  $('toggle').hidden = pair;
+  $('toggle').textContent = dark ? '通常診断に戻す' : '黒うめこの辛口診断へ';
+  let modeLabel = pair ? '相性弁当' : (dark ? '辛口診断' : '本性おにぎり診断');
+  let html = `<div class="result-mode">${modeLabel}</div>`;
+  if(pair){
+    html += `<div class="duo">${[current.a,current.b].map((n,i)=>`<div class="duo-card"><img src="${n.lp}.PNG" alt="数秘${n.lp}"><div class="num">数秘 ${n.lp}</div><div class="name">${data[n.lp][0]}</div><div class="helper">${i? 'お相手':'あなた'}</div></div>`).join('')}</div>`;
+  } else {
+    html += `<div class="center"><span class="tag">LP ${current.a.lp} × BD ${current.a.bd}</span><img class="rice" src="${current.a.lp}.PNG" alt="数秘${current.a.lp}"></div>`;
+  }
+  html += `<div class="result-name">${payload.title}</div>`;
+  html += payload.items.map(([h,t])=>`<div class="sec"><h3>${h}</h3><p>${t}</p></div>`).join('');
+  $('content').innerHTML = html;
+  $('preview').hidden = true;
+  blob = null;
+}
+$('form').onsubmit=async e=>{
+  e.preventDefault();
+  if(busy || !$('form').checkValidity()) return;
+  busy=true; $('cook').disabled=true;
+  current={a:calc($('birthday').value), b:pair?calc($('birthday2').value):null};
+  dark=false; $('result').hidden=true; $('preview').hidden=true; $('loading').hidden=false; $('loading').scrollIntoView({behavior:'smooth'});
+  for(const t of ['米、炊いてまっせ…','本性、詰めてまっせ…', pair ? '相性、混ぜてまっせ…' : 'へい、お待ち！']){ $('status').textContent=t; await new Promise(r=>setTimeout(r,600)); }
+  $('loading').hidden=true; render(); busy=false; $('cook').disabled=false; $('result').scrollIntoView({behavior:'smooth'});
+};
+$('toggle').onclick=()=>{ dark=!dark; render(); $('result').scrollIntoView({behavior:'smooth'}); };
+$('again').onclick=()=>{ mode(false); $('form').reset(); window.scrollTo({top:0,behavior:'smooth'}); };
+function load(src){ return new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src=src; }); }
+function wrap(ctx,t,w){ const rows=[]; let s=''; for(const ch of t){ if(ch==='\n'){ rows.push(s); s=''; continue; } if(ctx.measureText(s+ch).width>w){ rows.push(s); s=''; } s+=ch; } if(s) rows.push(s); return rows; }
+$('save').onclick=async()=>{
+  if(!current) return;
+  const payload=getPayload();
+  const canvas=document.createElement('canvas'); canvas.width=1080; canvas.height=1920;
+  const x=canvas.getContext('2d');
+  const isDark=dark, isPair=pair, nums=isPair?[current.a.lp,current.b.lp]:[current.a.lp], bd=current.a.bd;
+  const bg1=isDark?'#2f2038':'#fbf2de', bg2=isDark?'#3c2947':'#f0e0bd';
+  const ink=isDark?'#fff1de':'#513225', accent=isDark?'#6d3577':'#923c32', accent2='#c79b4b';
+  const sectionFill=isDark?'rgba(255,244,223,0.10)':'rgba(255,255,255,0.62)';
+  const g=x.createLinearGradient(0,0,0,1920); g.addColorStop(0,bg1); g.addColorStop(1,bg2); x.fillStyle=g; x.fillRect(0,0,1080,1920);
+  x.globalAlpha=.08; x.fillStyle=isDark?'#f8e4b3':'#ad7a52';
+  for(let yy=120; yy<1920; yy+=120){ for(let xx=100; xx<1080; xx+=180){ x.beginPath(); x.arc(xx,yy,3,0,Math.PI*2); x.fill(); } }
+  x.globalAlpha=1;
+  x.strokeStyle=accent2; x.lineWidth=10; x.strokeRect(24,24,1032,1872); x.lineWidth=2; x.strokeRect(44,44,992,1832);
+  x.fillStyle=accent; x.fillRect(66,58,948,156); x.fillStyle='#fff3dd'; x.textAlign='center';
+  x.font='bold 50px sans-serif'; x.fillText('うめこの数秘おにぎり屋',540,126,900);
+  x.font='bold 40px sans-serif'; x.fillText(isPair?'相性弁当':isDark?'辛口診断':'本性おにぎり診断',540,186,820);
+  const imgs=await Promise.all(nums.map(n=>load(n+'.PNG')));
+  let yAfter=0;
+  if(isPair){
+    const left=140,right=620,top=245,boxW=320,boxH=390;
+    [left,right].forEach((sx)=>{ x.fillStyle=sectionFill; x.fillRect(sx,top,boxW,boxH); x.strokeStyle=accent2; x.lineWidth=2; x.strokeRect(sx,top,boxW,boxH); });
+    imgs.forEach((im,i)=>{ if(!im) return; const boxX=i?right:left; const scale=Math.min(240/im.width,240/im.height); x.drawImage(im, boxX+(boxW-im.width*scale)/2, top+18+(240-im.height*scale)/2, im.width*scale, im.height*scale); x.fillStyle=ink; x.font='bold 36px sans-serif'; x.fillText('数秘 '+nums[i], boxX+160, top+288, 280); x.font='bold 26px sans-serif'; x.fillText(data[nums[i]][0], boxX+160, top+332, 280); });
+    yAfter=675;
+  } else {
+    if(imgs[0]){ const im=imgs[0]; const scale=Math.min(300/im.width,300/im.height); x.drawImage(im, 540-im.width*scale/2, 242+(300-im.height*scale)/2, im.width*scale, im.height*scale); }
+    x.fillStyle=ink; x.font='bold 34px sans-serif'; x.fillText('LP '+nums[0]+' × BD '+bd,540,576,700);
+    x.font='bold 30px sans-serif'; x.fillText(data[nums[0]][0],540,618,700);
+    yAfter=660;
+  }
+  x.fillStyle=accent; x.fillRect(90,yAfter,900,86); x.fillStyle='#fff3dd'; x.font='bold 54px sans-serif'; x.fillText(payload.title,540,yAfter+58,840);
+  let size=isPair?32:(isDark?31:32), boxes,total;
+  do{
+    boxes=[]; total=0;
+    for(const [h,t] of payload.items){
+      x.font=`${size}px sans-serif`;
+      const rows=wrap(x,t,860); const boxH=30 + (size+10)*rows.length + 56; boxes.push([h,rows,boxH]); total += boxH + 18;
+    }
+    if(total <= (1850-(yAfter+120))) break; size -= 1;
+  }while(size>24);
+  let y=yAfter+120;
+  for(const [h,rows,boxH] of boxes){
+    x.fillStyle=sectionFill; x.fillRect(90,y,900,boxH); x.strokeStyle=accent2; x.lineWidth=2; x.strokeRect(90,y,900,boxH);
+    x.fillStyle=(h.includes('黒うめこ')? (isDark?'#7a3f87':'#5a2b63') : accent); x.fillRect(108,y+16,864,54);
+    x.fillStyle='#fff5df'; x.textAlign='left'; x.font=`bold ${size}px sans-serif`; x.fillText(h,126,y+54,820);
+    x.fillStyle=ink; x.font=`${size}px sans-serif`; let ty=y+96; for(const line of rows){ x.fillText(line,128,ty,830); ty += size+10; }
+    y += boxH + 18;
+  }
+  x.fillStyle=isDark?'rgba(255,245,220,0.09)':'rgba(146,60,50,0.08)'; x.fillRect(66,1780,948,84);
+  x.fillStyle=ink; x.textAlign='center'; x.font='bold 28px sans-serif'; x.fillText('うめこ流・数秘エンタメ診断',540,1833,900);
+  x.font='20px sans-serif'; x.fillText('笑いながら、自分の具を知るやつ。',540,1862,900);
+  $('pic').src=canvas.toDataURL('image/png'); $('preview').hidden=false;
+  canvas.toBlob(b=>{ blob=b; try{ $('share').hidden=!(navigator.canShare && navigator.canShare({files:[new File([b],'onigiri.PNG',{type:'image/png'})]})); }catch(e){ $('share').hidden=true; } },'image/png');
+  $('preview').scrollIntoView({behavior:'smooth'});
+};
+$('share').onclick=async()=>{ if(!blob) return; try{ await navigator.share({files:[new File([blob],'onigiri.PNG',{type:'image/png'})]}); }catch(e){} };
+</script>
+</body>
+</html>
