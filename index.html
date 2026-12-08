@@ -53,7 +53,7 @@ button:disabled{opacity:.6}
 #preview img{width:100%;border-radius:18px;border:1px solid #c8ab86}
 footer{text-align:center;color:#7a6251;font-size:12px;line-height:1.8;padding:0 4px 18px}
 .smallnote{font-size:13px;color:#7d6652;text-align:center;line-height:1.7}
-</style>
+.mode-art{width:100%;max-width:300px;border-radius:15px;display:block;margin:0 auto 12px}.duo-card{background:transparent;border:0;padding:0}.sec p{line-break:strict;overflow-wrap:break-word;padding:5px 4px 0}.sec:last-child{border:2px solid #c79b4b;border-radius:14px;padding:10px}.sec:last-child h3{background:#54275e} .rice{width:260px;height:260px;max-width:100%} </style>
 </head>
 <body>
 <header>
@@ -89,7 +89,7 @@ footer{text-align:center;color:#7a6251;font-size:12px;line-height:1.8;padding:0 
     <img id="pic" alt="結果画像">
     <button id="share" hidden>画像を共有・保存</button>
   </section>
-  <footer>うめこ流・数秘エンタメ診断<br>性格や相性を断定するものではありません。<br>入力情報の送信・保存は行いません。</footer>
+  <footer>うめこ流・数秘エンタメ診断｜2026.12.08 改訂版<br>性格や相性を断定するものではありません。<br>入力情報の送信・保存は行いません。</footer>
 </main>
 <script>
 const data={1:['塩むすび','己の味で勝負','#e5d6b9','自分で決めて前に進む開拓者。','人に任せる余白も持とう。','塩加減まで自分で決めたがる。米にも意見聞いたれ。','迷わず握る'],2:['ツナマヨ','相性とバランスの達人','#e6b985','相手の気持ちをくみ取る調整役。','自分の希望もちゃんと伝えよう。','隣のおにぎりの顔色見すぎ。自分の具、忘れてへん？','やさしく包む'],3:['オムライスおにぎり','おにぎり界の自由人','#efb52f','好奇心と表現力で場を明るくする。','楽しいだけで終わらず一つ仕上げよう。','おにぎり屋に来てオムライス作るな。ほんで楽しそうにすな。','ノリで握る'],4:['梅おにぎり','安定と信頼の職人','#bd4050','堅実に積み重ねる頼れる存在。','予定外の出来事も楽しんでみよう。','米粒の数まで揃えんでええ。','きっちり握る'],5:['キムチおにぎり','刺激を求める冒険家','#d94b29','変化を楽しみ、新しい世界へ飛び込む。','次へ行く前に今の具も味わおう。','昨日と同じ具やと暴れる。冷蔵庫の都合も考え。','自由に握る'],6:['鮭おにぎり','愛情たっぷり世話焼き担当','#ed906d','人を支え、居心地のいい場所を作る。','自分の分の愛情も残しておこう。','頼んでへんのに具を足すな。親切で米が破裂するわ。','愛情込めて握る'],7:['昆布おにぎり','分かる人には分かる深い味','#516746','一人で考え、物事の本質を探る。','考えを少し外に出してみよう。','米の産地から研究し始める。昼ごはん、まだか。','研究して握る'],8:['焼肉おにぎり','結果も満足感も欲しい実力派','#995837','目標に向かって力強く結果を作る。','数字だけでなく心の満足も大事に。','一個握っただけでチェーン展開考えとる。','豪快に握る'],9:['五目おにぎり','全部包み込む包容力','#a58b50','広い視野で違いを受け入れる。','何でも引き受けず境界線を引こう。','全員の残り具材引き受けて、自分が何味か分からん。','丸ごと包む'],11:['明太クリームチーズ','感性が独特な直感派','#ef8985','ひらめきや感性で独自の世界を表現する。','疲れたら刺激から離れて休もう。','米からのメッセージ受信中。炊飯器の音ちゃうか。','直感で握る'],22:['天むす','発想を形にする実力派','#d99b42','大きな構想を現実に落とし込む。','全部背負わず小さく始めよう。','おにぎり一個の話やのに工場の設計始めるな。','設計して握る'],33:['特大爆弾おにぎり','愛も具も規格外','#ad795e','枠を超えた発想と大きな愛情。','相手の希望と自分の限界も大切に。','無料で配りすぎて店潰す。原価計算せえ。','規格外に握る']};
@@ -115,47 +115,10 @@ function mode(v){
 }
 function endPunc(t){ return /[。！？]$/.test(t)?t:t+'。'; }
 function pairKey(){ return [current.a.lp,current.b.lp].sort((a,b)=>a-b).join('-'); }
-function duoConflictLine(a,b){
-  const m={
-    '3-7':'3「なあなあ、聞いてる？」\n7「今、考え中。」\n3「何を？」\n7「……静かにして。」',
-    '1-1':'1「それ、うちが決める。」\n1「いや、先に言うたんはこっちや。」',
-    '5-6':'5「ちょっと出かけてくる。」\n6「どこへ!? 何時に帰るん!?」',
-    '8-33':'8「利益は残すで。」\n33「ええやん、配ってまえ。」',
-    '2-9':'2「これでええかな…」\n9「大丈夫やで…って、ほんまはどうしたい？」',
-    '4-33':'4「段取り守って。」\n33「今ひらめいたから追加しといた。」'
-  };
-  return m[[a,b].sort((x,y)=>x-y).join('-')] || '味は違うけど、違うからこそネタになる。';
-}
-function pairLines(){
-  const key=pairKey();
-  const a=current.a.lp,b=current.b.lp;
-  const da=data[a], db=data[b], d=detail[key], title=pairs[key][0]+'弁当';
-  return {
-    title,
-    items:[
-      ['基本の相性', endPunc(d[0])+' 数秘'+a+'の'+da[0]+'と、数秘'+b+'の'+db[0]+'。味はちゃうけど、その差がええ刺激になる。'],
-      ['弁当箱の居心地', endPunc(d[1])+' 無理に同じテンポで動かんでも、お互いの得意を活かせたら居心地はぐっと良なる。'],
-      ['具材の衝突', endPunc(d[2])+' ありがちな空気はこんな感じ。\n'+duoConflictLine(a,b)],
-      ['相性を良くする調味料', endPunc(d[3])+' ちょい説明、ちょい感謝、ちょい距離感。このへん足したら、だいぶ食べやすい。'],
-      ['黒うめこのひとこと', endPunc(d[4])]
-    ]
-  };
-}
-function normalLines(){
-  const lp=current.a.lp, bd=current.a.bd, a=data[lp], e=extra[String(lp)] || extra[lp];
-  return {
-    title:a[0],
-    items:[
-      ['基本の味', endPunc(a[3])+' あんたの土台になる味はここ。'],
-      ['自慢の具材', endPunc(e[0])+' ここが強みで、ちゃんと武器になる。'],
-      ['隠れた具材', endPunc(e[1])+' 見た目の印象だけで判断したら見落とす部分や。'],
-      ['握り方のクセ｜BD '+bd, endPunc(data[bd][6])+' 生まれつき、そう握りがちなタイプ。'],
-      ['おいしくなる環境', endPunc(e[2])+' 場所と人が合うたら、旨みが一気に出る。'],
-      ['取扱注意', endPunc(a[4])],
-      ['うめこのひとこと', endPunc(a[1])+' 無理に別の具にならんでも、あんたの味で勝負したらええ。']
-    ]
-  };
-}
+Object.assign(detail, {"2-5":["安心を求めるツナマヨと、刺激を求めるキムチ。気配りと冒険心が合わさると、いつもの毎日がちょっと楽しくなる。","一緒に出かける日も、別々に過ごす日もあってええ。連絡さえ取れたら、自由と安心は両立できるで。","2「何時に帰ってくるん？」\n5「分からん。まだ出発もしてへん。」\n2「……。」","安心できる連絡を大さじ1杯。自由時間はたっぷり。束縛は入れすぎ厳禁。","キムチよ、自由と行方不明は別もんや。ツナマヨよ、あんたも玄関で待機すな。"],"3-7":["片方は人生を楽しみたい。片方は人生の意味を研究したい。方向性は違うけど、お互いにない味を持っとる。","一緒におっても別々のことを楽しめる関係。無理に同じ趣味を持たん方が居心地ええかも。","3「なあなあ、聞いてる？」\n7「今、考え中。」\n3「何を？」\n7「……静かにして。」","自由時間を大さじ3杯。適度な距離感を大さじ7杯。余計な干渉は入れんこと。","同じ弁当箱でも、同じ方向を向かんでええねん。オムライスに昆布の研究させんな。"]});
+const normalText={"1": ["具に頼らず自分の味で勝負する開拓派。誰も握ったことのない形にも挑戦できる。", "決断が速く、ゼロから始める力がある。迷っている人の背中も押せるで。", "堂々としていても、努力を認めてもらえると案外うれしい。", "裁量があり、自分で決めて動ける厨房。", "押しつけられると反発しがち。人に任せる余白も残しとこ。", "具がないんちゃう。あんた自身が立派な具やねん。"], "2": ["ツナとマヨのように、人と人の間をなめらかにつなぐ調整派。", "小さな変化に気づき、相手が安心できる空気を作れる。", "穏やかに見えて好き嫌いは意外とはっきり。本音も大事にしてな。", "気遣いが一方通行にならず、安心して話せる厨房。", "合わせすぎると自分の味が薄なる。希望を先に一つ伝えよう。", "ツナとマヨは混ざってもええけど、あんたまで同化せんでええ。"], "3": ["楽しいことが大好物。三角にこだわらず、独自の形で場を明るくする。", "表現力と発想力が自慢。いつもの日常にもお祭り気分を持ち込める。", "笑顔の裏は案外繊細。褒めてもらえると才能がぐんと伸びる。", "自由に試せて、面白さを共有できる厨房。", "飽きると途中で営業終了しがち。まず一品だけ完成させよ。", "おにぎりは三角って誰が決めたん？ あんたの形でええ。"], "4": ["昔ながらの梅の味。地道な積み重ねで信頼を育てる堅実派。", "段取りと継続力が武器。任されたことを丁寧に仕上げる。", "真面目そうでも安心できる人の前ではおちゃめな一面がある。", "役割が明確で、丁寧な仕事を評価してくれる厨房。", "急な変更は苦手。予定表に予備時間を入れとこ。", "いつ食べても安心する味。それがあんたの強みや。"], "5": ["刺激と変化が栄養源。新しい具材にも迷わず挑戦する冒険派。", "適応力と情報収集力が抜群。知らん世界にも飛び込める。", "自由に見えて、自分の選び方にはこだわりがある。", "変化があり、行動範囲を自分で選べる厨房。", "次の刺激を探す前に、今の約束を忘れんように。", "刺激は栄養やけど、何でも激辛にせんでええで。"], "6": ["大切な人を喜ばせることがうれしい、愛情たっぷりの定番味。", "人を育てる力と美的センス。居心地のええ場所を作れる。", "頼られるのは好きやけど、自分も甘えたい時がある。", "感謝や愛情を無理なく交換できる厨房。", "世話を焼きすぎると自分の分がなくなる。休みも確保やで。", "みんなの分を握ったら、自分の分もちゃんと残しときよ。"], "7": ["噛むほど旨味が出る昆布のように、本質をじっくり探る研究派。", "分析力と専門性が武器。細かな違いから深い発見ができる。", "一人が好きでも、理解してくれる人は大切にしたい。", "静かに集中できて、自分のペースを守れる厨房。", "考えがまとまるまで待ちすぎず、試作品を一個握ってみ。", "全員に分かってもらわんでも、旨味が分かる人はおるで。"], "8": ["目標に向かって力強く進む、満足感たっぷりの実力派。", "実行力と管理能力で、構想を具体的な成果につなげる。", "強そうに見えて、頑張りを認められないと傷つくことも。", "努力が評価され、力を発揮できる厨房。", "成果を追いすぎると焦げつくで。休業日も予定に入れよう。", "大きな夢は歓迎。ただし自分まで焼きすぎんようにな。"], "9": ["いろんな具を包み込むように、違う価値観も受け止める。", "広い視野と包容力。対立する人の間に橋を架けられる。", "優しいけれど、心の奥には譲れない世界がある。", "多様な考え方を尊重し合える厨房。", "何でも引き受けると容量オーバー。苦手な具は断ってええ。", "五目やからって残りもん全部入れんでもええんよ。"], "11": ["独特な組み合わせを楽しむ直感派。感性から新しい味が生まれる。", "ひらめきと表現力。言葉にならん空気にも気づける。", "大胆な発想の裏には、繊細な気遣いが隠れている。", "感性を否定されず、静かに表現できる厨房。", "刺激が多い日はアンテナを休ませて。思いつきは事実確認も。", "万人受けせんでもええ。分かる人にはたまらん味や。"], "22": ["エビ天がはみ出すほどの夢を、現実の形にする建築家。", "構想力と実現力。大きな計画を段階に分けて進められる。", "壮大な夢の裏では、細かな段取りまで気にしている。", "長期的な計画に仲間と取り組める厨房。", "全部背負うと土台が崩れる。小さな完成も祝おう。", "夢は特大でええ。今日握る一個も大切にな。"], "33": ["愛も発想も規格外。普通のサイズに収まらない自由な味。", "包容力と創造力で、常識にない楽しさを生み出せる。", "自由奔放に見えて、人の痛みに敏感な面もある。", "個性を受け入れ、のびのび動ける厨房。", "愛情も具材も詰めすぎると海苔が破れる。腹八分目を覚えよ。", "普通サイズに収めようとする方が無理やねん。"]}, bdText={"1": "親分握り。迷わず決めて先頭に立つのが得意。", "2": "ふんわり握り。相手に合わせて力加減を調整する。", "3": "遊び心握り。楽しいアレンジが自然に浮かぶ。", "4": "きっちり握り。手順を守って丁寧に整える。", "5": "即興握り。その場の材料で柔軟に工夫する。", "6": "愛情握り。相手の喜ぶ顔を思い浮かべて作る。", "7": "職人握り。納得できるまで技術を磨く。", "8": "豪快握り。効率よく成果につなげる。", "9": "包み込み握り。全体のバランスを整える。", "11": "ひらめき握り。感性で新しい味を見つける。", "22": "設計図握り。大きな構想を手順に落とし込む。"};
+function pairLines(){const k=pairKey(), d=detail[k];return {title:k==='33-33'?'弁当箱に収まりません':pairs[k][0].replace(/弁当$/,'')+'弁当',items:['基本の相性','弁当箱の居心地','具材の衝突','相性を良くする調味料','黒うめこのひとこと'].map((h,i)=>[h,d[i]])};}
+function normalLines(){const lp=current.a.lp,bd=current.a.bd,n=normalText[lp];return {title:data[lp][0],items:[['基本の味',n[0]],['自慢の具材',n[1]],['隠れた具材',n[2]],['握り方のクセ｜BD '+bd,bdText[bd]],['おいしくなる環境',n[3]],['取扱注意',n[4]],['うめこのひとこと',n[5]]]};}
 function darkLong(lp){
   const map={
     1:['なんやかんや自分が一番正しいと思っとる。前に出る力はあるけど、塩加減まで全部自分で決めたくなるタイプや。','相談してるようで、だいたい最初から答えは決まっとる。周りは会議した気になってるだけのこともある。','誰にも任命されてへんのに店長席に座っとる。しかも仕切り出すのが早い。','人のやり方を一回そのまま見てみ。主役になるんはええけど、脇役の味も認めたれ。','主役顔なんは知ってる。でも全員を付け合わせ扱いしたら、店つぶれるで。'],
@@ -186,7 +149,7 @@ function render(){
   $('toggle').hidden = pair;
   $('toggle').textContent = dark ? '通常診断に戻す' : '黒うめこの辛口診断へ';
   let modeLabel = pair ? '相性弁当' : (dark ? '辛口診断' : '本性おにぎり診断');
-  let html = `<div class="result-mode">${modeLabel}</div>`;
+  let html = `<div class="result-mode">${modeLabel}</div>`; if(dark) html+='<img class="mode-art" src="U2.PNG" alt="黒うめこ店長">';
   if(pair){
     html += `<div class="duo">${[current.a,current.b].map((n,i)=>`<div class="duo-card"><img src="${n.lp}.PNG" alt="数秘${n.lp}"><div class="num">数秘 ${n.lp}</div><div class="name">${data[n.lp][0]}</div><div class="helper">${i? 'お相手':'あなた'}</div></div>`).join('')}</div>`;
   } else {
@@ -210,61 +173,20 @@ $('form').onsubmit=async e=>{
 $('toggle').onclick=()=>{ dark=!dark; render(); $('result').scrollIntoView({behavior:'smooth'}); };
 $('again').onclick=()=>{ mode(false); $('form').reset(); window.scrollTo({top:0,behavior:'smooth'}); };
 function load(src){ return new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src=src; }); }
-function wrap(ctx,t,w){ const rows=[]; let s=''; for(const ch of t){ if(ch==='\n'){ rows.push(s); s=''; continue; } if(ctx.measureText(s+ch).width>w){ rows.push(s); s=''; } s+=ch; } if(s) rows.push(s); return rows; }
+function wrap(ctx,t,w){const out=[],bad='、。，．！？）」』】〕〉》ー…：；ぁぃぅぇぉっゃゅょァィゥェォッャュョ',opening='（「『【〔〈《';for(const para of t.split('\n')){let a=Array.from(para);while(a.length){let k=1;while(k<a.length&&ctx.measureText(a.slice(0,k+1).join('')).width<=w)k++;if(k<a.length){while(k>1&&(bad.includes(a[k])||opening.includes(a[k-1])))k--;}out.push(a.splice(0,k).join(''));} }return out;}
 $('save').onclick=async()=>{
-  if(!current) return;
-  const payload=getPayload();
-  const canvas=document.createElement('canvas'); canvas.width=1080; canvas.height=1920;
-  const x=canvas.getContext('2d');
-  const isDark=dark, isPair=pair, nums=isPair?[current.a.lp,current.b.lp]:[current.a.lp], bd=current.a.bd;
-  const bg1=isDark?'#2f2038':'#fbf2de', bg2=isDark?'#3c2947':'#f0e0bd';
-  const ink=isDark?'#fff1de':'#513225', accent=isDark?'#6d3577':'#923c32', accent2='#c79b4b';
-  const sectionFill=isDark?'rgba(255,244,223,0.10)':'rgba(255,255,255,0.62)';
-  const g=x.createLinearGradient(0,0,0,1920); g.addColorStop(0,bg1); g.addColorStop(1,bg2); x.fillStyle=g; x.fillRect(0,0,1080,1920);
-  x.globalAlpha=.08; x.fillStyle=isDark?'#f8e4b3':'#ad7a52';
-  for(let yy=120; yy<1920; yy+=120){ for(let xx=100; xx<1080; xx+=180){ x.beginPath(); x.arc(xx,yy,3,0,Math.PI*2); x.fill(); } }
-  x.globalAlpha=1;
-  x.strokeStyle=accent2; x.lineWidth=10; x.strokeRect(24,24,1032,1872); x.lineWidth=2; x.strokeRect(44,44,992,1832);
-  x.fillStyle=accent; x.fillRect(66,58,948,156); x.fillStyle='#fff3dd'; x.textAlign='center';
-  x.font='bold 50px sans-serif'; x.fillText('うめこの数秘おにぎり屋',540,126,900);
-  x.font='bold 40px sans-serif'; x.fillText(isPair?'相性弁当':isDark?'辛口診断':'本性おにぎり診断',540,186,820);
-  const imgs=await Promise.all(nums.map(n=>load(n+'.PNG')));
-  let yAfter=0;
-  if(isPair){
-    const left=140,right=620,top=245,boxW=320,boxH=390;
-    [left,right].forEach((sx)=>{ x.fillStyle=sectionFill; x.fillRect(sx,top,boxW,boxH); x.strokeStyle=accent2; x.lineWidth=2; x.strokeRect(sx,top,boxW,boxH); });
-    imgs.forEach((im,i)=>{ if(!im) return; const boxX=i?right:left; const scale=Math.min(240/im.width,240/im.height); x.drawImage(im, boxX+(boxW-im.width*scale)/2, top+18+(240-im.height*scale)/2, im.width*scale, im.height*scale); x.fillStyle=ink; x.font='bold 36px sans-serif'; x.fillText('数秘 '+nums[i], boxX+160, top+288, 280); x.font='bold 26px sans-serif'; x.fillText(data[nums[i]][0], boxX+160, top+332, 280); });
-    yAfter=675;
-  } else {
-    if(imgs[0]){ const im=imgs[0]; const scale=Math.min(300/im.width,300/im.height); x.drawImage(im, 540-im.width*scale/2, 242+(300-im.height*scale)/2, im.width*scale, im.height*scale); }
-    x.fillStyle=ink; x.font='bold 34px sans-serif'; x.fillText('LP '+nums[0]+' × BD '+bd,540,576,700);
-    x.font='bold 30px sans-serif'; x.fillText(data[nums[0]][0],540,618,700);
-    yAfter=660;
-  }
-  x.fillStyle=accent; x.fillRect(90,yAfter,900,86); x.fillStyle='#fff3dd'; x.font='bold 54px sans-serif'; x.fillText(payload.title,540,yAfter+58,840);
-  let size=isPair?32:(isDark?31:32), boxes,total;
-  do{
-    boxes=[]; total=0;
-    for(const [h,t] of payload.items){
-      x.font=`${size}px sans-serif`;
-      const rows=wrap(x,t,860); const boxH=30 + (size+10)*rows.length + 56; boxes.push([h,rows,boxH]); total += boxH + 18;
-    }
-    if(total <= (1850-(yAfter+120))) break; size -= 1;
-  }while(size>24);
-  let y=yAfter+120;
-  for(const [h,rows,boxH] of boxes){
-    x.fillStyle=sectionFill; x.fillRect(90,y,900,boxH); x.strokeStyle=accent2; x.lineWidth=2; x.strokeRect(90,y,900,boxH);
-    x.fillStyle=(h.includes('黒うめこ')? (isDark?'#7a3f87':'#5a2b63') : accent); x.fillRect(108,y+16,864,54);
-    x.fillStyle='#fff5df'; x.textAlign='left'; x.font=`bold ${size}px sans-serif`; x.fillText(h,126,y+54,820);
-    x.fillStyle=ink; x.font=`${size}px sans-serif`; let ty=y+96; for(const line of rows){ x.fillText(line,128,ty,830); ty += size+10; }
-    y += boxH + 18;
-  }
-  x.fillStyle=isDark?'rgba(255,245,220,0.09)':'rgba(146,60,50,0.08)'; x.fillRect(66,1780,948,84);
-  x.fillStyle=ink; x.textAlign='center'; x.font='bold 28px sans-serif'; x.fillText('うめこ流・数秘エンタメ診断',540,1833,900);
-  x.font='20px sans-serif'; x.fillText('笑いながら、自分の具を知るやつ。',540,1862,900);
-  $('pic').src=canvas.toDataURL('image/png'); $('preview').hidden=false;
-  canvas.toBlob(b=>{ blob=b; try{ $('share').hidden=!(navigator.canShare && navigator.canShare({files:[new File([b],'onigiri.PNG',{type:'image/png'})]})); }catch(e){ $('share').hidden=true; } },'image/png');
-  $('preview').scrollIntoView({behavior:'smooth'});
+ if(!current||busy)return;const payload=getPayload(),isPair=pair,isDark=dark,nums=isPair?[current.a.lp,current.b.lp]:[current.a.lp],bd=current.a.bd;const btn=$('save');btn.disabled=true;try{
+ const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');const ink=isDark?'#fff0df':'#422a21',accent=isDark?'#542568':isPair?'#8a3c2d':'#a13d35',gold='#c9a151',paper=isDark?'#382942':'#fffbef';
+ const font=(n,b=false)=>`${b?'bold ':''}${n}px "Hiragino Sans",sans-serif`;function center(t,y,n,col=ink,cx=540,w=940){x.font=font(n,true);x.fillStyle=col;x.textAlign='center';x.textBaseline='middle';x.fillText(t,cx,y,w)}function rect(a,b,w,h,col,r=0){x.fillStyle=col;x.beginPath();if(r&&x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h);x.fill();}function fit(im,cx,cy,w,h){if(!im)return;let q=Math.min(w/im.width,h/im.height);x.drawImage(im,cx-im.width*q/2,cy-im.height*q/2,im.width*q,im.height*q);}
+ let g=x.createLinearGradient(0,0,1080,1920);g.addColorStop(0,isDark?'#1e142a':'#fff4dc');g.addColorStop(1,isDark?'#493052':'#e9cea0');x.fillStyle=g;x.fillRect(0,0,1080,1920);x.strokeStyle=isDark?'#b48d64':'#b68c52';x.globalAlpha=.12;for(let j=0;j<1920;j+=56){for(let i=-60;i<1140;i+=112){x.beginPath();x.arc(i+(j%112?56:0),j,53,Math.PI,2*Math.PI);x.stroke();}}x.globalAlpha=1;x.strokeStyle=gold;x.lineWidth=8;x.strokeRect(22,22,1036,1876);x.lineWidth=2;x.strokeRect(37,37,1006,1846);
+ rect(52,52,976,130,accent,18);center('うめこの数秘おにぎり屋',91,45,'#fff3dd');center(isPair?'相性弁当':isDark?'黒うめこの辛口診断':'本性おにぎり診断',145,35,'#ffdf9d');
+ const ims=await Promise.all([...nums.map(n=>load(n+'.PNG')),load(isDark||isPair?'U2.PNG':'umeko2.PNG')]);if(ims.slice(0,nums.length).some(i=>!i))throw Error('おにぎり画像が見つかりません。ファイル名を確認してな。');const art=ims[nums.length];
+ if(isPair){rect(88,194,904,365,'#b47b49',40);rect(101,207,878,339,'#f8e5bd',30);rect(532,215,16,323,'#c89b61',5);for(let i=0;i<2;i++){const cx=320+i*440;fit(ims[i],cx,350,340,285);center('数秘 '+nums[i],503,32,'#503023',cx,410);center(data[nums[i]][0],535,25,'#503023',cx,405);}}else{fit(ims[0],540,351,375,335);center('LP '+nums[0]+' × BD '+bd,535,32);}
+ rect(65,574,950,75,accent,13);center(payload.title,611,48,'#fff3dd',540,900);
+ const startY=666,endY=1795,last=payload.items.length-1;let plan,size;for(size=39;size>=18;size--){x.font=font(size);const lh=Math.ceil(size*1.32);const blocks=payload.items.map(([h,t],i)=>{let icon=i===last&&art,rows=wrap(x,t,icon?750:900);return {h,rows,icon,height:Math.max(icon?135:0,48+12+rows.length*lh+15),lh};});const used=blocks.reduce((a,b)=>a+b.height,0)+12*(blocks.length-1);if(used<=endY-startY){plan={blocks,used};break;}}if(!plan)throw Error('文章が長すぎます');let gap=12+Math.min(15,Math.floor((endY-startY-plan.used)/Math.max(1,last)));let y=startY;for(const b of plan.blocks){rect(65,y,950,b.height,paper,15);x.strokeStyle=gold;x.lineWidth=1.5;x.strokeRect(76,y+8,928,b.height-16);rect(79,y+9,922,39,b.icon?'#60336e':accent,8);x.font=font(28,true);x.fillStyle='#fff4dd';x.textAlign='left';x.textBaseline='middle';x.fillText(b.h,96,y+29,890);x.font=font(size);x.fillStyle=ink;x.textBaseline='top';let yy=y+60;for(const line of b.rows){x.fillText(line,93,yy);yy+=b.lh;}if(b.icon){fit(art,927,y+Math.max(93,b.height/2+18),122,Math.min(112,b.height-53));}y+=b.height+gap;}
+ rect(60,1810,960,60,accent,12);center('うめこ流・数秘エンタメ診断',1831,27,'#fff3dd');center('笑いながら、自分の具を知る。',1855,21,'#fff3dd');
+ $('pic').src=c.toDataURL('image/png');$('preview').hidden=false;c.toBlob(b=>{blob=b;try{$('share').hidden=!(b&&navigator.canShare&&navigator.canShare({files:[new File([b],'onigiri.PNG',{type:'image/png'})]}))}catch(e){$('share').hidden=true}},'image/png');$('preview').scrollIntoView({behavior:'smooth'});
+ }catch(e){alert('画像を作れませんでした。'+e.message)}finally{btn.disabled=false;}
 };
 $('share').onclick=async()=>{ if(!blob) return; try{ await navigator.share({files:[new File([blob],'onigiri.PNG',{type:'image/png'})]}); }catch(e){} };
 </script>
